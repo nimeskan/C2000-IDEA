@@ -18,6 +18,10 @@ The user wants to move a project from one C2000 F28x device to another F28x devi
 needs a fully migrated target project with updated API/register symbols and aligned
 project settings.
 
+If the source project has CLA code (`.cla` files) and the target device has no CLA
+(`<c2000ware_path>/driverlib/<target-device>/driverlib/cla.h` does not exist), tell the user to run
+`cla-to-cpu-migration.md` first. This workflow does not port CLA code.
+
 ## Required inputs
 
 The following must be provided by the user before starting. If either is missing, ask

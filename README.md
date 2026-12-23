@@ -26,6 +26,7 @@
     * [Step 2 — Enable the TI ASM MCP Server](#ti_asm_mcp)
     * [AI-Assisted Device Migration](#ai_agent_migration)
     * [AI-Assisted Bitfield-to-Driverlib Conversion](#ai_agent_bitfield)
+    * [AI-Assisted CLA-to-CPU Migration](#ai_agent_cla)
     * [Local Setup Guide](#ai_agent_local_setup)
 
 <a name="intro"></a>
@@ -415,6 +416,23 @@ If your project uses legacy **bitfield register access** patterns (`AdcRegs.ADCC
 The assistant uses the `get_bitfield_to_driverlib_migration_report` IDEA MCP tool to identify all bitfield patterns and generate driverlib replacements. Results are shown with file locations and suggested fixes.
 
 For technical details, see `docs/skills/c2000-idea/references/bitfield-to-driverlib-migration.md`.
+
+---
+<a name="ai_agent_cla"></a>
+
+## AI-Assisted CLA-to-CPU Migration
+
+If your project runs code on the **CLA** and that code has to run on the C28x CPU instead — because the new device has no CLA, or because you want one core to debug and maintain — your AI assistant can move it. It writes a specification of each CLA task, writes the CPU code from it, and checks the result with the disassembly and with test vectors.
+
+> **Run this before device migration** when the target device has no CLA.
+
+**Ask your AI assistant:**
+
+> *"Move the CLA code of my F28003x project to the CPU, for the F280013x, using C2000-IDEA."*
+
+The result is a new project without CLA code. A log, `c2000-cla-to-cpu.md`, holds the task specifications, the CPU load and everything to check on hardware.
+
+For technical details, see `docs/skills/c2000-idea/references/cla-to-cpu-migration.md`.
 
 ---
 <a name="ai_agent_local_setup"></a>
