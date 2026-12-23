@@ -5,28 +5,22 @@ something else on the CPU. Refer to a rule by its number (T1, I2, …) in report
 
 ## Reading the TRM
 
-Section and chapter numbers differ between devices and change with every TRM revision. Never use one from
-memory, from another device or from an old log, and never write one down. Name the topic or the title.
+The CLA has its own chapter. Its number is not the same on every device, so find it first:
 
-1. `search_trm_keywords(device, "<topic>")`.
-2. Take the result whose title fits the topic, and pass the `sectionId` of that result to
-   `get_trm_section`.
-3. If no title fits, search with other words. Or take the chapter from any result about the same peripheral
-   and choose by title from `list_trm_headings(device, limit: 4, chapter: <that chapter>)`.
+1. `list_trm_headings(device, limit: 1)`: find the chapter "Control Law Accelerator (CLA)".
+2. `list_trm_headings(device, limit: 4, chapter: <that chapter>)`: its sections, instructions and registers.
+3. `get_trm_section(device, <section id>)` for each section you need.
 
-CLA topics to look up when a task depends on them:
-
-| Topic | Search for |
+| You need | Look for a heading about |
 |---|---|
-| Task order, triggers and priority | `CLA tasks and interrupt vectors` |
-| Time from the trigger to the first instruction, waiting tasks | `CLA task execution latency` |
-| Background task | `background task` |
-| Message RAM, memory the CLA can use | `CLA message RAM`, `CLA memory` |
-| A CLA register, such as the task flags | its name alone: `MIFR`, `MIFRC`. The word "register" finds other chapters |
-| Rounding and flag bits (`_MSTF`) | the headings of the CLA chapter, step 3 |
-| A CLA instruction | its name, such as `MMACF32` |
+| Task order, triggers and priority | CLA tasks and interrupt vectors |
+| Time from the trigger to the first instruction, waiting tasks | CLA task execution latency |
+| Background task | the background task registers, and the two sections above |
+| Message RAM, memory the CLA can use | CLA memory, CLA message RAM |
+| Task flags, software start, rounding | the registers `MIFR`, `MIFRC`, `_MSTF` |
+| What an instruction does | the instruction's name, such as `MMACF32` |
 
-These are search words, not fixed titles: read the titles that come back and choose.
+Find other peripherals the same way. `search_trm_keywords` helps when no heading fits.
 
 ## Types
 

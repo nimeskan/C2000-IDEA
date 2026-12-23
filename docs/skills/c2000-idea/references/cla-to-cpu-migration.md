@@ -121,9 +121,6 @@ marked "sub-agent" are read by the sub-agents, never by you.
 - Don't fix bugs you find in the CLA code. Keep the behavior and report the bug.
 - Don't recall register, driverlib or interrupt facts from memory. Every one comes from the MCPs or the
   C2000Ware files a phase names.
-- Don't write TRM section or chapter numbers into the log, the code or a sub-agent's briefing. Find TRM
-  content by topic and title every time ("Reading the TRM" in `cla-vs-cpu.md`). If a sub-agent's result has a
-  number, replace it with the title.
 - Do keep the project's style: driverlib code stays driverlib, bitfield code stays bitfield.
 - Do keep the names of shared variables, so the rest of the application does not change.
 - Do stop and ask the user when an MCP call fails or returns something you cannot interpret.

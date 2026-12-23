@@ -76,7 +76,7 @@ specification can be wrong too. Go through it task by task and report:
 6. every shared variable: volatile where needed, start value kept, defined once;
 7. every setting for the CLA that is left, and every setting changed that has nothing to do with the CLA.
 Do not report the differences listed in "Phase 4 — Accepted differences".
-Cite TRM content by title, never by section number. Edit nothing.
+Edit nothing.
 ```
 
 ## 8.6 Fix the defects
