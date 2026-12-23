@@ -16,8 +16,9 @@ Call `get_projects(rescan: true)` and check the clone is listed with the source'
 
 ## 1.2 Build the clone unchanged
 
-`buildProject` on the clone. Read the `output` it returns. It must build with no errors. If it does not,
-stop and tell the user what the build reported: the source project has the same problem.
+`buildProject` on the clone. Read the `output` it returns. It must build with no errors. The first build of a
+new clone can stop at a missing file in `syscfg/`: build once more. If it still fails, stop and tell the
+user what the build reported: the source project has the same problem.
 
 ## 1.3 Keep the CLA reference
 
