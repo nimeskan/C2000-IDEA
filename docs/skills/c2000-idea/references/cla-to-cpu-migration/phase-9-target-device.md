@@ -25,7 +25,7 @@ In the migrated project:
    can differ between devices.
 2. The build settings of Phase 4, step 4.8 are there: optimization, `--tmu_support` only if the target has a
    TMU, `--fp_mode`.
-3. The functions are in `.TI.ramfunc`.
+3. The functions are where Phase 4 puts them.
 
 Then run the disassembly check of Phase 8, step 8.2 on the migrated project, with its `.out` file and with
 `cpu_target_<target>.dis` as the file to write. Fix what it finds as in Phase 8, step 8.6.
