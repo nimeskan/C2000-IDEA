@@ -44,6 +44,10 @@ Choose one place for each used task:
 |---|---|---|---|
 ```
 
+A background task that waits for a flag stops the main loop while it waits. Keep the wait only if the main
+loop has no other work. Otherwise the function checks the flag, returns if it is not set, and continues at the
+same place in the next call.
+
 Name the functions after the task's purpose, not its number (`pwmControlTask`, `pwmControlISR`).
 
 A function called from `main()` or a longer interrupt function can now be interrupted by the other tasks;
