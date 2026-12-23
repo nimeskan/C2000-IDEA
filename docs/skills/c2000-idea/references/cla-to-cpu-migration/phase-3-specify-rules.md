@@ -52,6 +52,7 @@ write what the code does and report the difference.
 
 - Write formulas, not C code: `duty = 0.1 + total / 15360` with the types of the inputs, the intermediate
   values and the result on the CLA: `total: int32 (16-bit operands extended)`.
+- Do not shorten a formula or give another one with the same results.
 - Keep the order of register reads and writes. Name the register, the field and the value.
 - Write every limit, clamp, wrap-around and `if`, with the exact comparison (`>` or `>=`).
 - Write every loop with its number of passes.

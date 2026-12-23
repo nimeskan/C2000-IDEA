@@ -65,7 +65,8 @@ Both projects are read only. Log: <target project dir>/c2000-cla-to-cpu.md.
 Read <skill dir>/references/cla-to-cpu-migration/cla-vs-cpu.md first.
 Compare the CPU code directly with the CLA code, not only with the specification in the log: the
 specification can be wrong too. Go through it task by task and report:
-1. every step, register write, limit or state variable that differs;
+1. every step, register write, limit or state variable that differs, and every formula that was replaced by
+   another one, even if the results are the same;
 2. every line where a rule of cla-vs-cpu.md applies and is not followed: check each arithmetic line for its
    width on the CLA and on the CPU;
 3. every new interrupt: right INT_ name for the CLA trigger, registered after the vector table is

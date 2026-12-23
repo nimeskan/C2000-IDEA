@@ -40,7 +40,9 @@ unsigned when one operand is `uint16_t`.
   the nearest value. The last bit can differ. The setting
   stays when a task ends: a task that does not set it gets what the last task left. This matters only when a decision depends on it: a comparison
   with a value that is built up by repeated addition, or a conversion to integer close to a whole number.
-  A task that needs the CLA result bit for bit starts with `__asm(" SETFLG RNDF32=0");`.
+  A task that needs the CLA result bit for bit starts with `__asm(" SETFLG RNDF32=0");`. That instruction is
+  the only way to match the rounding: never replace the calculation with an integer or a shorter formula that
+  happens to give the same results.
 - **F2. Division.** The CLA compiler turns `a / b` into a fast estimate with two correction steps. The C28x
   compiler calls a slow library function, except with `--tmu_support` and `--fp_mode=relaxed`. Use
   `__divf32(a, b)` on a device with a TMU.

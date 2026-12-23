@@ -19,7 +19,10 @@ headers. Never recall a driverlib signature, register name or interrupt name fro
 - Give every floating-point constant an `f` (F3). Divide with `__divf32` when the device has a TMU (F2).
 - Keep the order and the width of every register access. Use the same driverlib function, `HWREG` or bitfield
   access as the CLA code.
-- Do not add, drop or reorder a limit, a clamp or a comparison. Do not "improve" a formula.
+- Do not add, drop or reorder a limit, a clamp or a comparison.
+- Keep the CLA's formula, with its variables, constants and intermediate results. The user maintains this
+  code: a change to one of them must still change the output. Do not merge steps into a formula that is only
+  right for the present values.
 - Leave out `__mdebugstop()`.
 - A delay loop: use `SysCtl_delay()` or `DEVICE_DELAY_US()` with the time from the specification.
 
