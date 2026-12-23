@@ -107,4 +107,6 @@ calculates.
 - **X7.** CLA code always runs from RAM. CPU code runs from flash unless it is placed in `.TI.ramfunc`.
 - **X8.** The set-up of the message RAMs (`MemCfg_initSections`, `MSGxINIT`) fills them with 0. If the
   application writes a message RAM variable before it, the CLA never sees that value. On the CPU the value
-  survives, and the application behaves differently. Report it.
+  survives, and the application does something it never did before, such as driving a power stage. Keep what
+  the CLA saw: set the variable to 0 at that place, with a comment, unless the user decides otherwise. Put it
+  first in the report.

@@ -71,8 +71,13 @@ comment gives the PIE group and channel.
 - **End-of-task ISR:** its code runs at the end of the new interrupt function, after the task's code. Its
   own registration, enable and acknowledge (`INT_CLA1_n`, group 11) go away.
 - **ADC interrupt set early** (`ADC_PULSE_END_OF_ACQ_WIN`, an interrupt offset): the CLA used it to read the
-  result just in time (X5). On the CPU the time to the first read varies. Set the ADC interrupt to the end of
-  the conversion (`ADC_PULSE_END_OF_CONV`).
+  result just in time (X5). Work out from the TRM's ADC timing table, in SYSCLK cycles, when the result is
+  latched and when the CPU reads it: the interrupt + 14 + the instructions before the read. Also work out when
+  the output is written, and compare it with the deadline of Phase 3. Then choose:
+  - end of conversion (`ADC_PULSE_END_OF_CONV`), if the output is still in time with at least 20% of the
+    period to spare: the read is then always safe;
+  - the early interrupt of the source, if the end of conversion is too late and the read still comes after
+    the result is latched. Write the margin of both in the log.
 
 ## 4.4 Order and nesting
 
