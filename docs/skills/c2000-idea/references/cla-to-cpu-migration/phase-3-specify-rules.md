@@ -10,7 +10,8 @@ Read `cla-vs-cpu.md` in this folder first.
 1. The CLA file, and every header, inline function, macro and library function it uses. Follow each call to
    its body. For driverlib functions use `get_driverlib_function`.
 2. The conditional code table of Phase 2: read the branch the **CLA** compiles.
-3. `source.dis`: the instructions the CLA runs. Use it to settle every question about widths, rounding and
+3. The TRM, for registers, CLA instructions and how tasks run: "Reading the TRM" in `cla-vs-cpu.md`.
+4. `source.dis`: the instructions the CLA runs. Use it to settle every question about widths, rounding and
    order. If the C code and the instructions seem to disagree, the instructions are right.
 
 Do not use comments, names or example descriptions as facts. If a comment says something else than the code,

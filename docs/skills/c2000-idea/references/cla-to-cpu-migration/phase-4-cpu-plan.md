@@ -20,8 +20,8 @@ plan for the slower one.
 
 - SYSCLK: for the source, what the project sets. For the target, the maximum in
   `<c2000ware_path>/device_support/<target>/common/include/device.h`.
-- FPU and TMU: the device TRM has a heading "Floating-Point Unit" and "Trigonometric Math Unit (TMU)", or it
-  does not. The value for `--tmu_support` is in the `.projectspec` files of
+- FPU and TMU: search the device TRM for `Floating-Point Unit` and `Trigonometric Math Unit`. The device has
+  the unit if a section describes it as part of the CPU; a mention elsewhere is not enough. The value for `--tmu_support` is in the `.projectspec` files of
   `<c2000ware_path>/driverlib/<device>/examples`.
 
 ## 4.2 Where each task runs

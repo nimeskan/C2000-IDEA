@@ -3,6 +3,31 @@
 Read by the sub-agents of Phases 3, 6 and 8. Each rule here is a way in which the same C line does
 something else on the CPU. Refer to a rule by its number (T1, I2, …) in reports.
 
+## Reading the TRM
+
+Section and chapter numbers differ between devices and change with every TRM revision. Never use one from
+memory, from another device or from an old log, and never write one down. Name the topic or the title.
+
+1. `search_trm_keywords(device, "<topic>")`.
+2. Take the result whose title fits the topic, and pass the `sectionId` of that result to
+   `get_trm_section`.
+3. If no title fits, search with other words. Or take the chapter from any result about the same peripheral
+   and choose by title from `list_trm_headings(device, limit: 4, chapter: <that chapter>)`.
+
+CLA topics to look up when a task depends on them:
+
+| Topic | Search for |
+|---|---|
+| Task order, triggers and priority | `CLA tasks and interrupt vectors` |
+| Time from the trigger to the first instruction, waiting tasks | `CLA task execution latency` |
+| Background task | `background task` |
+| Message RAM, memory the CLA can use | `CLA message RAM`, `CLA memory` |
+| A CLA register, such as the task flags | its name alone: `MIFR`, `MIFRC`. The word "register" finds other chapters |
+| Rounding and flag bits (`_MSTF`) | the headings of the CLA chapter, step 3 |
+| A CLA instruction | its name, such as `MMACF32` |
+
+These are search words, not fixed titles: read the titles that come back and choose.
+
 ## Types
 
 | Type | CLA compiler | C28x compiler |
@@ -80,9 +105,8 @@ unsigned when one operand is `uint16_t`.
 
 ## CLA assembly
 
-Read each instruction in the CLA chapter of the TRM: `search_trm_keywords(device, "<instruction>")`, then
-`get_trm_section`. Write down what it does to the registers, then the C expression the whole block
-calculates.
+Read each instruction in the TRM as described above. Write down what it does to the registers, then the C
+expression the whole block calculates.
 
 - **A1.** `||` runs two operations at once. The second uses the values from before the first.
 - **A2.** `MBCNDD`, `MCCNDD` and `MRCNDD` work late. The three instructions after them always run, whether
