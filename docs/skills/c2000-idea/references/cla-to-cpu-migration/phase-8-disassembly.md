@@ -16,7 +16,7 @@ There must be no CLA instructions in the file (`MMOV32`, `MSTOP`, a `Cla1Prog` s
 |---|---|
 | Place | The function is not where Phase 4 puts it. In RAM, its address is in the run address of `.TI.ramfunc`. |
 | Calculation width | A step the specification does in 32 bits is done with 16-bit instructions: `MPY ACC,T,loc16` followed by `MOV ACC,AL` or `MOVU ACC,AL`, or `ADD AL,…`, `SUB AL,…`, `LSR AL,…` where a 32-bit result is needed. |
-| Library calls | `LCR` to a function whose name starts with `__c28xabi_` or `FS$$`, `FD$$`, `I$$`, `L$$`: a slow division, a 64-bit float operation or an integer division. |
+| Library calls | `LCR` to a function whose name starts with `__c28xabi_` or `FS$$`, `FD$$`, `I$$`, `L$$`: a 64-bit float operation, or a float division on a device with a TMU (F2). Report any other call, such as an integer division, with its cycles. It is a defect only if the function then misses its deadline, or the load is over 70%. |
 | 64-bit float | A `double` operation where the CLA used `float`. |
 | Rounding | Phase 4 asks for the CLA rounding and `SETFLG RNDF32=0` is not the first instruction after the entry code. |
 | Register writes | A write of the specification's output table is missing, in another order, has another width, or is a protected register without `EALLOW` before it and `EDIS` after it. |

@@ -93,7 +93,8 @@ Send each one to a sub-agent for its file with the briefing of Phase 6, step 6.2
 specification was wrong, correct the Phase 3 section first. Rebuild (Phase 7), then run the check that found
 the defect again. Repeat until there are none.
 
-A finding you decide not to fix stays in the table with the reason.
+A fix must not make the code harder to read to save cycles the CPU has to spare. A finding you decide not to
+fix stays in the table with the reason.
 
 ## 8.7 CPU load
 
