@@ -111,7 +111,6 @@ dispatches sub-agents; the orchestrator never reads `phase-6-port-rules.md` itse
 - Don't keep a peripheral the target does not have. Map it when the target has a peripheral with the same
   function (Phase 4); otherwise report it, record it and drop it.
 - Don't recall register, driverlib or pin facts from memory. Every one comes from the MCPs.
-- Don't write TRM section numbers into the log or the code. Find TRM content by title every time.
 - Do keep the source's file and function structure in the target, so each target function can be compared
   with the source function it came from.
 - Do stop and ask the user when an MCP call fails or returns something you cannot interpret.

@@ -57,8 +57,7 @@ Each hit is a Defect.
 Start a reviewer sub-agent with the source project directory, the target project directory and the log.
 Ask it to compare each target function with the source function it came from, using both TRMs and the
 driverlib bodies, including the reset values of fields neither side writes, and to report every
-difference that the Phase 4 plan does not explain. Ask it to cite TRM content by title, never by
-section number. Fix what it
+difference that the Phase 4 plan does not explain. Fix what it
 finds as in 8.2.
 
 ## 8.7 Checkpoint
