@@ -105,7 +105,6 @@ dispatches sub-agents; the orchestrator never reads `phase-5-convert-rules.md` i
   are removed from the target; their behavior is ported (Phase 5).
 - Don't recall register, driverlib or pin facts from memory. Every one comes from the MCPs.
 - Don't fetch the report's TRM links. They are for the user's browser. Read the TRM through `ti-asm-mcp`.
-- Don't write TRM section numbers into the log or the code. Find TRM content by title every time.
 - Do keep the source's file and function structure, so each target function can be compared with the
   source function it came from.
 - Do stop and ask the user when an MCP call fails or returns something you cannot interpret.

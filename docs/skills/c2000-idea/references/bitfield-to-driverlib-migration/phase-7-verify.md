@@ -84,7 +84,7 @@ except the differences the log's "Phase 3 — Device support replacements" secti
 Also report: every HWREG write to a register that a driverlib function also writes; every HWREG write
 to a protected register without EALLOW/EDIS; every wait loop and its exit condition; every peripheral
 clock the source enabled that the target does not.
-Cite TRM content by title, never by section number. Edit nothing.
+Edit nothing.
 ```
 
 Fix what it finds as in 7.2.
