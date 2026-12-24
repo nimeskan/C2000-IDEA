@@ -3,8 +3,8 @@
 * [C2000-IDEA](#intro)
 * [Getting Started](#getting_started)
     * [Prerequisites](#prereqs)
-        * [ CCS 20 Installation](#ccs_install)
-        * [VSCODE Installation](#vscode_install)
+        * [CCS Installation](#ccs_install)
+        * [VS Code Installation](#vscode_install)
     * [Installing C2000-IDEA](#extension_install)
     * [Project Detection](#project_detection)
 * [Features](#features)
@@ -14,7 +14,7 @@
     * [Developer Efficiency Features](#code_assist)
         * [Register Code Support](#register_code)
         * [Interrupt Code Support](#interrupt_code)
-    * [Migration Support Features](#migration)
+    * [Migration Features](#migration)
         * [Migration Settings](#migration_settings)
         * [Run Migration Check on File](#check_file)
         * [Run Migration Check on Project](#check_project)
@@ -24,32 +24,38 @@
     * [Supported AI Assistants](#supported_ai_assistants)
     * [Step 1 — Enable the IDEA MCP Server](#idea_mcp)
     * [Step 2 — Enable the TI ASM MCP Server](#ti_asm_mcp)
+    * [Step 3 — Turn On AI Support in CCS](#ccs_mcp)
+    * [What Your AI Assistant Can Do](#ai_workflows)
     * [AI-Assisted Device Migration](#ai_agent_migration)
+    * [AI-Assisted Gen 2 Device Migration](#ai_agent_gen2)
     * [AI-Assisted Bitfield-to-Driverlib Conversion](#ai_agent_bitfield)
     * [AI-Assisted CLA-to-CPU Migration](#ai_agent_cla)
+    * [AI-Assisted ePWM-to-MCPWM Migration](#ai_agent_mcpwm)
+    * [AI-Assisted Pin and Timing Reports](#ai_agent_reports)
     * [Local Setup Guide](#ai_agent_local_setup)
 
 <a name="intro"></a>
 
 # C2000-IDEA
 
-C2000 IDE Assist is a Visual Studio Code and Code Composer Studio 20 extension that enables various tools and features for C2000 MCUs. It provides an easier way to develop, debug, and migrate C2000 application code with features available in your development environment.
+C2000 IDE Assist is a Visual Studio Code and Code Composer Studio (CCS) 20 or higher extension that enables various tools and features for C2000 MCUs. It provides an easier way to develop, debug, and migrate C2000 application code with features available in your development environment.
 For more in depth details about supported features and tool usage, see the [C2000 IDE Assist Tool Features Guide](https://www.ti.com/lit/pdf/SPRADL6)
 ![image](resources/common/overview_resized.png)
 <a name="getting_started"></a>
 
 # Getting Started 
 
-This tool is available in the CCS extension market place. You can also download the vsix file directly from GITHUB.
-https://github.com/TexasInstruments/C2000-IDEA. See detailed installation steps below.
+This tool is available in the CCS extension marketplace. You can also download the VSIX file directly from [GitHub](https://github.com/TexasInstruments/C2000-IDEA). See the detailed installation steps below.
 <a name="prereqs"></a>
 
 ## Prerequisites
 
-The C2000-IDEA extension can be used with either a Code Composer Studio 20 or VSCODE development environment. 
+The C2000-IDEA extension can be used with either Code Composer Studio 20 or higher, or VS Code.
+
+The AI-assisted workflows need CCS, because they use it to build projects and edit SysConfig files. They also need C2000Ware.
 <a name="ccs_install"></a>
 
-### CCS 20 Installation
+### CCS Installation
 
 (Recommended) This software allows you to not only develop your code, but also build and debug your C2000 project.
 
@@ -58,13 +64,14 @@ The C2000-IDEA extension can be used with either a Code Composer Studio 20 or VS
 1. Double click on the ccs_setup_x.exe file to launch the installer
 1. Follow the Setup steps keeping all default options
     1. In "Select Components," if only working with C2000 devices, you can uncheck all options except "C2000 real-time microcontrollers"
-1. Launch CCS 20 from your Start menu when installation is complete!
+1. Launch CCS from your Start menu when installation is complete
 <a name="vscode_install"></a>
 
-### VSCODE Installation
+### VS Code Installation
 
-1. Download the VSCODE package at https://code.visualstudio.com/download
-1. Launch CCS 20 from your Start menu when installation is complete!
+1. Download the VS Code package at https://code.visualstudio.com/download
+1. Run the installer, keeping the default options
+1. Launch VS Code when installation is complete
 <a name="extension_install"></a>
 
 ## Installing C2000-IDEA
@@ -73,11 +80,11 @@ The C2000-IDEA extension can be used with either a Code Composer Studio 20 or VS
 1. Open your C2000 projects and files from the Explorer tab of the side bar panel
 1. Click on the Extensions tab of the side bar panel
 1. All that is needed to install the C2000-IDEA extension is a VSIX file
-    1. CCS 20 Usage - The VSIX file is available in the CCS extension marketplace.
+    1. CCS Usage - The VSIX file is available in the CCS extension marketplace.
     Simply search C2000 IDEA in the Open VSX Registry Search bar and install the ti-asm extension.  
       
       ![image](resources/common/extension-install.png)
-    1. VSCODE Usage - Download the latest VSIX file from this Github repository named c2000-idea-x.x.x.vsix
+    1. VS Code Usage - Download the latest VSIX file from this GitHub repository named c2000-idea-x.x.x.vsix
         1. In the Extensions tab, click the three dots at the top-right and "Install from VSIX"
 1. When the C2000-IDEA extension has finished installing, you should see a new icon added to the main side bar panel.
 1. Note: You may need to restart your IDE after installation if the new icon doesn't appear after a couple minutes.
@@ -87,7 +94,7 @@ The C2000-IDEA extension can be used with either a Code Composer Studio 20 or VS
 
 ## Project Detection
 
-While this isn't a required setup step, running project detection for all of the projects in your CCS workspace (or VSCODE folder) will enhance the usage of many of the C2000-IDEA tools features by keeping track of which C2000 device each file is being developed for and only providing suggestions and support for peripherals relevant to the specific device. 
+While this isn't a required setup step, running project detection for all of the projects in your CCS workspace (or VS Code folder) will enhance the usage of many of the C2000-IDEA tools features by keeping track of which C2000 device each file is being developed for and only providing suggestions and support for peripherals relevant to the specific device. 
 Many features alternatively allow the user to input their C2000 device each time a feature/command is invoked, or you may set up a default device in the Extension properties.
 1. All C2000 Projects in Workspace can be detected with a single click on **C2000 IDEA** - **FEATURES** -> **Project Detection** -> **Get Projects**
 2. All projects detected in the workspace will display in the **C2000 - PROJECTS** pane. This is used by the C2000-IDEA tool to keep track of all of the files in a project, and a project's current device family, device variant, and set migration device (initially empty). 
@@ -97,12 +104,12 @@ Many features alternatively allow the user to input their C2000 device each time
 
 # Features
 
-All features of the C2000-IDEA tool support driverlib projects for GEN 3 or GEN 4 C2000 devices. 
-Select features include support for bitfield project files and specific GEN 2 C2000 devices. 
-For a list of all available devices and project types supported per feature, please see section x of the Application Report (https://www.ti.com/lit/pdf/SPRADL6).
+All features of the C2000-IDEA tool support driverlib projects for Gen 3 or Gen 4 C2000 devices. 
+Select features include support for bitfield project files and specific Gen 2 C2000 devices. 
+For the devices and project types each feature supports, see the [Application Report](https://www.ti.com/lit/pdf/SPRADL6).
 Most features can be accessed via buttons in the extension Tree View inside one of the four panes. 
 Alternatively, all features can be run by invoking their related commands in your IDE by inputting Ctrl+Shift+P and typing in the name of the command. 
-A more in depth list of all available features and their associated commands are listed in the Application Report ((https://www.ti.com/lit/pdf/SPRADL6). The below will go over the features available with buttons in the Tree View panes.
+The Application Report also lists every feature with its command. The sections below cover the features that have buttons in the Tree View panes.
 
 The C2000-IDEA tab has the following panes:
 - **C2000 COLLATERAL**
@@ -120,7 +127,7 @@ No additional steps are needed to enable these features.
 
 ### Autogenerated Collateral Linking
 
-- The C2000-COLLATERAL Pane contains links to the Technical Reference Manual (TRM) and datasheet from your active file's detected project. If project detection has been run successfully, the detected device family will be listed with the title of the pane.
+- The C2000 COLLATERAL Pane contains links to the Technical Reference Manual (TRM) and datasheet from your active file's detected project. If project detection has been run successfully, the detected device family will be listed with the title of the pane.
 - The C2000 ADDITIONAL RESOURCES Pane detects key words or phrases you are editing (for example C2000 peripheral names) and generates links to related collateral.
 <a name="register_vision"></a>
 
@@ -131,7 +138,7 @@ Register vision is available for both driverlib and bitfield code register acces
 1. Open a file (standalone or from a project) containing register accesses in your IDE
 1. Run Register Vision
     1. If the file uses driverlib register reads and writes (using HWREG and HWREGH accesses), run **C2000 IDEA - FEATURES** -> **Register Code Support** -> **Run Driverlib Register Vision on Current File**
-    1. If the file uses bitfield  register reads and writes (using .bit and .all accesses), run **C2000 IDEA - FEATURES** -> **Register Code Support** -> **Bitfield Support** -> **Run Bitfield Register Vision on Current File**
+    1. If the file uses bitfield register reads and writes (using .bit and .all accesses), run **C2000 IDEA - FEATURES** -> **Register Code Support** -> **Bitfield Support** -> **Run Bitfield Register Vision on Current File**
 1. If no project has been detected (or if the file doesn't belong to a project), the extension will prompt you to input the C2000 device for the file
 1. Detected registers will be highlighted in yellow. Hover over the highlighted registers to access direct links into each register description in the device TRM.
 
@@ -189,8 +196,8 @@ The following steps can be used to help migrate a driverlib project across C2000
 
 1. Run a migration check on the active file in your IDE by clicking **C2000 IDEA - FEATURES** -> **Migration Support** -> **Run Migration Check on File**
 2. When prompted, input the current device and migration device
-2. All migration concerns detected in the file will be underlined in red. Actions to take to resolve these concerns are listed in [Migration Code Actions](#code_actions).
-2. There is also a special feature which can run the migration check on the current file at regular intervals after every code edit. 
+3. All migration concerns detected in the file will be underlined in red. Actions to take to resolve these concerns are listed in [Migration Code Actions](#code_actions).
+4. There is also a special feature which can run the migration check on the current file at regular intervals after every code edit. 
 This can be enabled by toggling on the selection in **C2000 IDEA - FEATURES** -> **Migration Support** -> **Continuous Migration Check on Current File**
 
 ![image](resources/common/c2000-idea-migrationcheckonfile.gif)
@@ -214,9 +221,9 @@ Note:
 2. "View Problem" will provide a message for what has changed between the two devices
 3. "Quick Fix" has multiple options:   
     - View the migration collateral for the current device and migration device pair
-    - Wrap code in device specific #IFDEF's for the current device and migration device so that different lines of code are compiled depending on the device define as .
+    - Wrap code in device specific `#ifdef`s for the current device and migration device, so that different lines of code are compiled depending on which device is defined.
     - Ignore migration related error.
-    - Wrap all Enum Fixes in device specific #IFDEF's for the current device and migration device. (special scenario)
+    - Wrap all enum fixes in device specific `#ifdef`s for the current device and migration device. (special scenario)
 
 ![image](resources/common/c2000-idea-codeactions.gif)
 <a name="migration_report"></a>
@@ -225,7 +232,7 @@ Note:
 
 1. The migration report can be opened by clicking **C2000 IDEA - FEATURES** -> **Migration Support** -> **Export Migration Report**. Choose migrated project
 2. The tool will open the migration report file with a default "Untitled" name. The file can be exported and stored to your file system.
-    3. The migration report will contain all the migration warnings and errors detected, including their locations in the file.
+3. The migration report will contain all the migration warnings and errors detected, including their locations in the file.
    The top of the report also contains information about which files/folders were ignored (customizable) and the time taken to run the check for each file.
 
 ![image](resources/common/c2000-idea-migrationreport.gif)
@@ -233,7 +240,7 @@ Note:
 
 # AI Agent Support (MCP Servers)
 
-C2000-IDEA includes built-in **Model Context Protocol (MCP) server** support, which allows AI coding assistants to interact directly with your C2000 projects — reading project settings, running migration analysis, querying device TRM data, and executing full device-to-device migration workflows — all from within a natural-language conversation.
+C2000-IDEA includes built-in **Model Context Protocol (MCP) server** support, which allows AI coding assistants to interact directly with your C2000 projects — reading project settings, running migration analysis, querying device TRM data, and carrying out complete [migration workflows](#ai_workflows) — all from within a natural-language conversation.
 
 > **What is an MCP server?**
 > MCP (Model Context Protocol) is an open standard that lets AI agents call tools hosted by applications. When the C2000-IDEA MCP servers are running, your AI assistant gains access to C2000-specific tools it can invoke automatically as it helps you work.
@@ -254,6 +261,9 @@ The following AI coding assistants work with C2000-IDEA out of the box:
 You do not need to edit any config files by hand. The extension provides
 **`C2000-IDEA: Register IDEA MCP`** and **`C2000-IDEA: Register TI ASM MCP`** commands that
 prompt for the tool you are using and write the correct MCP configuration file automatically.
+
+> **Shortcut:** in the **C2000 IDEA - FEATURES** pane, click **AI** -> **Setup AI Agent Support**. This one menu
+> enables and disables both servers and has all the register commands used in Steps 1 and 2 below.
 <a name="idea_mcp"></a>
 
 ## Step 1 — Enable the IDEA MCP Server
@@ -283,13 +293,18 @@ using. The extension writes the correct MCP configuration file for that tool aut
 `.mcp.json` (Claude Code), `.cursor/mcp.json` (Cursor), `.vscode/mcp.json` (GitHub Copilot), or
 `.codex/config.toml` (OpenAI Codex CLI). No manual editing required.
 
+This command also installs the C2000-IDEA **skills**: the step-by-step [workflows](#ai_workflows) your assistant
+follows. They are copied into the workspace you have open, so:
+- run the command once in **each workspace** you want to use, and
+- run it again **after updating C2000-IDEA**, to get the new and improved workflows.
+
 > **Power users:** If you prefer to configure the server yourself, run
 > **`C2000-IDEA: IDEA MCP Instructions`** for a copy-ready snippet.
 <a name="ti_asm_mcp"></a>
 
-## Step 2 — Enable the TI ASM MCP Server (Optional but Recommended)
+## Step 2 — Enable the TI ASM MCP Server
 
-The **TI ASM MCP server** gives your AI assistant on-demand access to TI device Technical Reference Manuals (TRM) — including register definitions, bit-field descriptions, and peripheral documentation. This is especially useful during device migration when the assistant needs to verify register-level intent before constructing a replacement.
+The **TI ASM MCP server** gives your AI assistant on-demand access to TI device Technical Reference Manuals (TRM) — including register definitions, bit-field descriptions, and peripheral documentation. The Gen 2, bitfield-to-driverlib, CLA-to-CPU and ePWM-to-MCPWM workflows require it. It is recommended for all the others.
 
 **To enable:**
 1. Open the Command Palette
@@ -307,11 +322,45 @@ The **TI ASM MCP server** gives your AI assistant on-demand access to TI device 
 **Register with your AI assistant:**
 Run **`C2000-IDEA: Register TI ASM MCP`** and select your tool — same flow as Step 1. (Power
 users: **`C2000-IDEA: TI ASM MCP Instructions`** prints a manual snippet.)
+
+Then run **`C2000-IDEA: Register Skills`** and select your tool. It installs the TI ASM skills, which the Gen 2
+migration needs.
+<a name="ccs_mcp"></a>
+
+## Step 3 — Turn On AI Support in CCS
+
+CCS has its own MCP servers. The workflows use two of them: the **CCS Project MCP** to copy and build projects, and
+the **CCS SysConfig MCP** to edit `.syscfg` files.
+
+1. In CCS, open **Help** -> **Get Started with AI** and complete the setup. If your CCS does not have this menu, update CCS.
+2. Open your workspace in CCS, and keep CCS open while the assistant works.
+3. Start your AI assistant **in that same workspace folder**, so it finds the servers.
+<a name="ai_workflows"></a>
+
+## What Your AI Assistant Can Do
+
+| I want to... | Workflow | You get |
+|---|---|---|
+| Move a project to another F28x device | [Device migration](#ai_agent_migration) | A new project for the new device |
+| Move a Gen 2 project to a newer device | [Gen 2 device migration](#ai_agent_gen2) | A new driverlib project for the new device |
+| Replace bitfield code with driverlib | [Bitfield to driverlib](#ai_agent_bitfield) | A new project for the same device |
+| Move CLA code to the CPU | [CLA to CPU](#ai_agent_cla) | A new project for the same device |
+| Move ePWM settings to an MCPWM device | [ePWM to MCPWM](#ai_agent_mcpwm) | MCPWM settings in the new project |
+| See every pin a project uses | [Pin report](#ai_agent_reports) | `c2000-pinout.md` |
+| See what each peripheral runs at | [Timing report](#ai_agent_reports) | `c2000-timing.md` |
+
+Ask in your own words; the assistant picks the workflow. To start it yourself in Claude Code, type `/c2000-idea`.
+
+**In every workflow:**
+- Your original project is not changed. The migrations and conversions work in a new project, and the reports only add a file.
+- The assistant stops and asks you at the important decisions.
+- The longer migrations keep a log in the new project, so you can stop and continue later.
+- Always review the result, and test it on your hardware.
 <a name="ai_agent_migration"></a>
 
 ## AI-Assisted Device Migration
 
-Once both MCP servers are enabled and registered, your AI assistant can perform a **complete, end-to-end C2000 device migration** — from importing the source project all the way to a clean build on the target device — with minimal manual steps.
+Once the [setup](#ai_agent_local_setup) is done, your AI assistant can perform a **complete, end-to-end C2000 device migration** — from importing the source project all the way to a clean build on the target device — with minimal manual steps.
 
 > This is a deeper capability than the [manual migration check](#migration). It creates a fully migrated target project, touching compiler settings, SysConfig, header files, source symbols, and linker files.
 
@@ -322,68 +371,29 @@ Once both MCP servers are enabled and registered, your AI assistant can perform 
 | F28x → F28x (e.g., F28003x → F28P55x, F2837xD → F28P65x) | ✅ Fully supported |
 | F28x → F29x | 🚧 Coming soon |
 
-### Migration Architecture — How It Works
+### How It Works
 
-> **Note:** The device names **F28003x** (source) and **F28P55x** (target) used throughout this section and the diagram below are illustrative examples only. You can use any supported C2000 source and target device pair. Refer to the [Supported Migration Paths](#ai_agent_migration) table for the list of supported combinations.
-
-The AI agent drives a structured **6-phase workflow** (Phase 0 pre-flight + Phases 1–5). Each phase uses the IDEA MCP and supporting MCP servers to inspect the project, apply changes, verify the result, and log progress before moving to the next phase.
+The assistant works through six phases, and logs its progress in `c2000-migration.md` as it goes.
 
 ```mermaid
-flowchart TD
-    START(["▶  Start Migration\nUser: Migrate my F28003x project to F28P55x\nusing the C2000-IDEA AI migration workflow"])
+flowchart LR
+    P0["0. Pre-flight<br/>check the MCP servers"] --> P1["1. Import<br/>create the new project"]
+    P1 --> P2["2. Settings<br/>compiler, linker, files"]
+    P2 --> P3["3. SysConfig<br/>peripherals, clocks, memory"]
+    P3 --> P4["4. Code<br/>migrate, build,<br/>check pins and timing"]
+    P4 --> P5["5. Report<br/>what changed,<br/>what to test on hardware"]
 
-    PROBE["🔍  Phase 0 — Pre-flight Check\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nProbe 1: call get_projects() — test IDEA MCP reachability\nProbe 2: call getProducts() — test CCS Project MCP\nProbe 3: call list_devices() — test TI ASM MCP (soft warning)\nProbe 4: call listFiles() — test CCS SysConfig MCP (soft warning)\nGit check: confirm clean working tree · recommend migration branch\n✔  All probes pass → record session context · proceed to Phase 1\n✘  Hard stop on IDEA MCP or CCS Project MCP failure:\n     Command Palette → C2000-IDEA: Enable IDEA MCP\n     Then re-register MCP and retry probe"]
-
-    P1["📦  Phase 1 — Project Import and Baseline\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n1.1  Validate source project name and target device inputs\n1.2  Discover source project → device · SDK paths · build config\n1.3  Identify SDK type and resolve C2000Ware path\n1.5  Import universal driverlib example for target device\n1.6  Build imported starter → confirm zero compile errors\n1.7  Rename project to target device name  e.g. myproject_f28p55x\n1.8  Rebuild renamed project → confirm build still passes\n1.9  Create c2000-migration.md  append-only audit log\n     Records: source device · target device · active build config TBD"]
-
-    P2["⚙️  Phase 2 — Build Settings Alignment\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n2.0  Identify active build config  e.g. CPU1_FLASH or Debug\n     Record confirmed config in c2000-migration.md\n2.1  Align compiler flags to target device SDK\n2.2  Update predefined device symbol  F28003x → F28P55x\n2.3  Update include paths  source SDK path → target SDK path\n2.4  Update linker flags  stack · heap · map-file\n2.5  Detect linker CMD style  CMD module vs plain .cmd\n2.6  Copy application source files to target project\n2.10 Read-back diff — verify all applied settings"]
-
-    P3["🔧  Phase 3 — SysConfig Migration  3A + 3B\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n3A.1  Copy source .syscfg file into target project directory\n3A.2  Open target .syscfg · record source module list for audit\n3A.3  Ensure device_support module present  add if missing\n─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─\n3B.1  Migrate device → select target device and package\n3B.2  Coverage audit → flag modules silently dropped by migrate()\n3B.3  Fix configuration errors iteratively\n3B.4  Normalize CMD module to match source linker style\n3B.5  Error gate after CMD normalization → save and close\n3B.6  Verify SysConfig outputs wired into CCS project build"]
-
-    P4PRE["⬇️  Phase 4.pre + 4.0 — Preparation\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n4.pre  Download migration guide HTML to target project dir\n       On failure: prompt user to download via Chrome/Edge\n4.0a  Ask user: #ifdef shared codebase or clean replacement?\n4.0b  Scope report via get_project_migration_report()"]
-
-    P4H["📄  Phase 4A — Header File Migration  per file\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n4A.1  Replace all #include paths containing source device name\n4A.2  Update device macro guards  #ifdef F28003x → #ifdef F28P55x\n4A.3  Complex fixes: render_migration_guide_section(htmlPath, anchor)\n4A.4  Verify no stale source-device include paths remain"]
-
-    P4S["📝  Phase 4B — Source File Migration  per file\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n4B.1  Run get_device_migration_report → fix each flagged issue\n       Complex fixes: render_migration_guide_section(htmlPath, anchor)\n4B.2  GPIO remapping check on every .c file\n4B.3  Build after migration report is clean\n4B.4  Fix any build errors · defer cross-file errors to 4C\n4B.5  Repeat until clean build for this file"]
-
-    P4C["🔁  Phase 4C — Final Sweep and Build Verification\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n4C.1  Re-run migration report on all migrated files\n       Complex fixes: render_migration_guide_section(htmlPath, anchor)\n4C.2  Regression baseline check near all fix sites\n4C.3  Resolve deferred cross-file build errors from 4B\n4C.4  Two-pass clean rebuild  first cleans objects · second verifies\n       ✔  PASS → proceed to Phase 5\n       ✘  FAIL → dispatch Phase 4D  build error triage"]
-
-    P4D["🔨  Phase 4D — Build Error Triage  dispatched only on FAIL\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n4D.1  Collect current build error list via buildProject()\n4D.2  Classify each error:\n       A: missing include or file-not-found\n       B: undefined symbol\n       C: deprecated or renamed API\n       D: linker/memory-map  deferred-manual\n4D.3  Apply fixes for categories A–C\n       Uses get_device_migration_report for authoritative fixes\n4D.4  Rebuild and evaluate  max 3 triage iterations\n4D.5  Record results · return build status to orchestrator"]
-
-    P5["📊  Phase 5 — Report and Hardware Verification\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n5.1  Final clean build  skip if Phase 4C PASS in same session\n5.2  Structured summary: per-file table · unresolved symbols\n5.3  SysConfig status · SDK version change logged\n5.4  Bitfield register scan → flag legacy .bit/.all for follow-up\n5.5  Hardware verification checklist\n     H1 Clock tree config     H2 GPIO pinout and mux\n     H3 Peripheral base addr  H4 Interrupt routing PIE/PIPE\n     H5 Memory map linker     H6 Power domains analog subsystem\n     H7 Boot mode device cfg  H8 Debug interface JTAG"]
-
-    DONE(["✅  Migration Complete\nTarget project builds clean on target device\nFull audit log recorded in c2000-migration.md\nMigration report and hardware checklist exported"])
-
-    START --> PROBE
-    PROBE --> P1
-    P1    --> P2
-    P2    --> P3
-    P3    --> P4PRE
-    P4PRE --> P4H
-    P4H   --> P4S
-    P4S   --> P4C
-    P4C   -->|"PASS"| P5
-    P4C   -->|"FAIL"| P4D
-    P4D   --> P5
-    P5    --> DONE
-
-    style START fill:#C00000,color:#ffffff,stroke:#8B0000,stroke-width:2px
-    style PROBE fill:#404040,color:#ffffff,stroke:#202020,stroke-width:1px
-    style P1    fill:#1F497D,color:#ffffff,stroke:#17375E,stroke-width:1px
-    style P2    fill:#17375E,color:#ffffff,stroke:#0F243E,stroke-width:1px
-    style P3    fill:#215732,color:#ffffff,stroke:#17401E,stroke-width:1px
-    style P4PRE fill:#7B3F00,color:#ffffff,stroke:#5C2E00,stroke-width:1px
-    style P4H   fill:#7B3F00,color:#ffffff,stroke:#5C2E00,stroke-width:1px
-    style P4S   fill:#7B3F00,color:#ffffff,stroke:#5C2E00,stroke-width:1px
-    style P4C   fill:#5C2E00,color:#ffffff,stroke:#3D1E00,stroke-width:1px
-    style P4D   fill:#8B0000,color:#ffffff,stroke:#5C0000,stroke-width:1px
-    style P5    fill:#4B0082,color:#ffffff,stroke:#320057,stroke-width:1px
-    style DONE  fill:#215732,color:#ffffff,stroke:#17401E,stroke-width:2px
+    style P0 fill:#F2F2F2,color:#1A1A1A,stroke:#BFBFBF
+    style P1 fill:#F2F2F2,color:#1A1A1A,stroke:#BFBFBF
+    style P2 fill:#F2F2F2,color:#1A1A1A,stroke:#BFBFBF
+    style P3 fill:#F2F2F2,color:#1A1A1A,stroke:#BFBFBF
+    style P4 fill:#FBEAEA,color:#1A1A1A,stroke:#CC0000
+    style P5 fill:#CC0000,color:#FFFFFF,stroke:#CC0000
 ```
 
 ### How to Start a Migration
 
-**Prerequisites (do this once):** Complete the [Setup Checklist](#ai_agent_local_setup) below — install CCS 20, C2000-IDEA, and your AI assistant; enable both MCP servers; and register them with your agent.
+**Prerequisites (do this once):** Complete the [Setup Checklist](#ai_agent_local_setup) below.
 
 > **Safety tip (Git users only):** If your C2000 application project is version-controlled in Git, commit your current changes and create a new branch (e.g., `git checkout -b migration-to-f28p55x`) before starting, so you can roll back easily. If your project isn't in Git, you can skip this.
 
@@ -393,14 +403,33 @@ flowchart TD
 > *"I have a C2000 F28003x project. Please migrate it to F28P55x using the C2000-IDEA migration workflow."*
 
 The AI assistant will:
-- Verify the IDEA MCP server is reachable
+- Check that the MCP servers are reachable
 - Discover your projects using `get_projects()`
-- Execute all five phases automatically, pausing to confirm with you before bulk changes
+- Work through the phases above, pausing to confirm with you before bulk changes
 - Produce a `c2000-migration.md` log and a final migration report
 
-If the AI assistant does not start the workflow automatically, invoke the migration skill
-directly with its slash command:
-> `/c2000-idea`
+For technical details, see `docs/skills/c2000-idea/references/device-migration.md`.
+
+---
+<a name="ai_agent_gen2"></a>
+
+## AI-Assisted Gen 2 Device Migration
+
+If your project is written for a **Gen 2 device**, your AI assistant can move it to a newer F28x device. It finds out what the old code does, register by register, and then writes the same behavior with driverlib and SysConfig on the new device.
+
+| From (Gen 2) | To |
+|---|---|
+| F2802x, F2803x, F2805x, F2806x, F2833x, F2823x, F28M35x and F28M36x (C28x core only) | Any F28x device that C2000-IDEA supports |
+
+**Ask your AI assistant** *(name both devices)*:
+
+> *"Migrate my F2803x project to the F280013x using C2000-IDEA."*
+
+CLA code in a Gen 2 project is not moved. The assistant reports it instead.
+
+For technical details, see `docs/skills/c2000-idea/references/gen2-device-migration.md`.
+
+---
 <a name="ai_agent_bitfield"></a>
 
 ## AI-Assisted Bitfield-to-Driverlib Conversion
@@ -413,7 +442,7 @@ If your project uses legacy **bitfield register access** patterns (`AdcRegs.ADCC
 
 > *"My F28003x project uses bitfield register accesses. Please convert them to driverlib calls using C2000-IDEA."*
 
-The assistant uses the `get_bitfield_to_driverlib_migration_report` IDEA MCP tool to identify all bitfield patterns and generate driverlib replacements. Results are shown with file locations and suggested fixes.
+The result is a new driverlib and SysConfig project. C2000-IDEA finds every bitfield access and lists the driverlib functions that fit; the assistant writes the new code and checks it against the original, register by register. A log, `c2000-bitfield-to-driverlib.md`, records what was converted.
 
 For technical details, see `docs/skills/c2000-idea/references/bitfield-to-driverlib-migration.md`.
 
@@ -435,32 +464,54 @@ The result is a new project without CLA code. A log, `c2000-cla-to-cpu.md`, hold
 For technical details, see `docs/skills/c2000-idea/references/cla-to-cpu-migration.md`.
 
 ---
+<a name="ai_agent_mcpwm"></a>
+
+## AI-Assisted ePWM-to-MCPWM Migration
+
+Some newer devices have an **MCPWM** peripheral in place of ePWM. One MCPWM can do the work of several ePWMs. Your AI assistant can move the ePWM settings of a SysConfig project to MCPWM: it proposes which ePWMs to combine, and moves the settings step by step after you confirm.
+
+**Ask your AI assistant:**
+
+> *"Move the ePWM settings in my .syscfg file to MCPWM for the F28E12x using C2000-IDEA."*
+
+The device migration runs this workflow for you when the new device needs it.
+
+For technical details, see `docs/skills/c2000-idea/references/epwm-to-mcpwm-sysconfig-migration.md`.
+
+---
+<a name="ai_agent_reports"></a>
+
+## AI-Assisted Pin and Timing Reports
+
+Two workflows only read your project and write a report into it. They are useful before a board layout, a clock change or a migration.
+
+| Report | What it shows | Ask your AI assistant |
+|---|---|---|
+| **Pins** (`c2000-pinout.md`) | Every pin the project uses on its package: GPIOs, ADC channels, other analog pins, and system pins such as reset, clock, JTAG and boot | *"Which pins does my project use? Use C2000-IDEA."* |
+| **Timing** (`c2000-timing.md`) | What each peripheral really runs at: PWM frequency and dead band, ADC clock and sample window, SCI, LIN, SPI, I2C and CAN rates, and CPU timer periods | *"What do my PWMs and ADC run at? Use C2000-IDEA."* |
+
+For technical details, see `docs/skills/c2000-idea/references/pinout-analyzer.md` and `timing-analyzer.md`.
+
+---
 <a name="ai_agent_local_setup"></a>
 
-## Local Setup Guide — Running AI-Assisted Migration on Your Machine
+## Local Setup Guide — Running the AI Workflows on Your Machine
 
-This section provides a complete, step-by-step guide for setting up the C2000-IDEA AI migration on your local computer, including how to handle common proxy and network issues.
+This section provides a complete, step-by-step guide for setting up the C2000-IDEA AI workflows on your local computer, including how to handle common proxy and network issues.
 
 ### Complete Setup Checklist
 
 | Step | Action | Details |
 |------|--------|---------|
-| 1 | Install CCS 20 | Required to build and manage C2000 projects. Download from [ti.com/tool/CCSTUDIO](https://www.ti.com/tool/download/CCSTUDIO/) |
-| 2 | Install C2000-IDEA | See [Installing C2000-IDEA](#extension_install) |
-| 3 | Install your AI assistant | See the [Supported AI Assistants](#ai_agent) table above |
-| 4 | Enable IDEA MCP server | Command Palette → `C2000-IDEA: Enable IDEA MCP` (or click **MCP Servers** in the status bar) |
-| 5 | Enable TI ASM MCP server | Command Palette → `C2000-IDEA: Enable TI ASM MCP` (or click **MCP Servers** in the status bar) |
-| 6 | Register both MCP servers | Run `C2000-IDEA: Register IDEA MCP` and `C2000-IDEA: Register TI ASM MCP`, then select your tool |
-| 7 | Open your project workspace | Open your C2000 project folder in CCS 20 or VS Code |
-| 8 | Start the migration | Ask your AI assistant (see [How to Start a Migration](#ai_agent_migration)) |
-
----
-
-### Registering MCP Servers
-
-Register both servers as described in [Step 1 — Enable the IDEA MCP Server](#idea_mcp) and
-[Step 2 — Enable the TI ASM MCP Server](#ti_asm_mcp): run **`C2000-IDEA: Register IDEA MCP`**
-and **`C2000-IDEA: Register TI ASM MCP`**, then select your tool when prompted.
+| 1 | Install CCS 20 or higher | Needed to build projects and edit SysConfig files. Download from [ti.com/tool/CCSTUDIO](https://www.ti.com/tool/download/CCSTUDIO/) |
+| 2 | Install C2000Ware | The SDK your projects use. Download from [ti.com/tool/C2000WARE](https://www.ti.com/tool/C2000WARE) |
+| 3 | Install C2000-IDEA | See [Installing C2000-IDEA](#extension_install) |
+| 4 | Install your AI assistant | See the [Supported AI Assistants](#supported_ai_assistants) table above |
+| 5 | Open your workspace in CCS | The commands below write their files into the workspace you have open |
+| 6 | Turn on AI support in CCS | **Help** -> **Get Started with AI**. See [Step 3](#ccs_mcp) |
+| 7 | Enable both MCP servers | **C2000 IDEA - FEATURES** -> **AI** -> **Setup AI Agent Support**, or run `C2000-IDEA: Enable IDEA MCP` and `C2000-IDEA: Enable TI ASM MCP` |
+| 8 | Register them with your AI assistant | Run `C2000-IDEA: Register IDEA MCP`, `C2000-IDEA: Register TI ASM MCP` and `C2000-IDEA: Register Skills`, and select your tool each time |
+| 9 | Start your AI assistant in the workspace folder | Ask it for one of the [workflows](#ai_workflows) |
 
 ---
 
@@ -515,16 +566,17 @@ If your machine is behind a corporate proxy or firewall, you may encounter conne
 1. Confirm the server is running: Command Palette → `C2000-IDEA: Check IDEA MCP`
 2. Re-run `C2000-IDEA: Register IDEA MCP` and re-select your tool to rewrite the config file
 3. **Restart** the agent session (close and reopen the chat or agent panel) after updating the config
+4. If the missing tools are the CCS Project or CCS SysConfig ones, check [Step 3](#ccs_mcp): AI support must be on in CCS, CCS must be open, and the assistant must be started in the workspace folder CCS has open
 
 ---
 
 #### Problem 4 — MCP server stops unexpectedly
 
-**Expected behavior.** The IDEA MCP server and TI ASM MCP server are hosted by the C2000-IDEA VS Code extension. They run only while CCS 20 or VS Code is open with the extension active. If you close the IDE, the servers stop.
+**Expected behavior.** The IDEA MCP server and TI ASM MCP server are hosted by the C2000-IDEA VS Code extension. They run only while CCS or VS Code is open with the extension active. If you close the IDE, the servers stop.
 
-**Recommendation:** Keep CCS 20 or VS Code open throughout your AI migration session. Re-enable the servers if they stop:
-- Command Palette → `C2000-IDEA: Enable IDEA MCP`  (or click **MCP Servers** in the status bar → select IDEA MCP)
-- Command Palette → `C2000-IDEA: Enable TI ASM MCP`  (or click **MCP Servers** in the status bar → select TI-ASM MCP)
+**Recommendation:** Keep CCS or VS Code open throughout your AI session. Re-enable the servers if they stop:
+- Command Palette → `C2000-IDEA: Enable IDEA MCP` and `C2000-IDEA: Enable TI ASM MCP`
+- Or **C2000 IDEA - FEATURES** → **AI** → **Setup AI Agent Support**, and select the server
 
 ---
 
