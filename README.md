@@ -422,13 +422,13 @@ For technical details, see `docs/skills/c2000-idea/references/bitfield-to-driver
 
 ## AI-Assisted CLA-to-CPU Migration
 
-If your project runs code on the **CLA** and that code has to run on the C28x CPU instead — because the new device has no CLA, or because you want one core to debug and maintain — your AI assistant can move it. It writes a specification of each CLA task, writes the CPU code from it, and checks the result with the disassembly and with test vectors.
+If your project runs code on the **CLA** and that code has to run on the C28x CPU instead — because the project will move to a device without a CLA, or because you want one core to debug and maintain — your AI assistant can move it. It writes a specification of each CLA task, writes the CPU code from it, and checks the result with the disassembly and with test vectors.
 
-> **Run this before device migration** when the target device has no CLA.
+> The project stays on its device. To move it to a device without a CLA, run this first and then the device migration on the result.
 
 **Ask your AI assistant:**
 
-> *"Move the CLA code of my F28003x project to the CPU, for the F280013x, using C2000-IDEA."*
+> *"Move the CLA code of my F28003x project to the CPU using C2000-IDEA. It will later move to the F280013x."*
 
 The result is a new project without CLA code. A log, `c2000-cla-to-cpu.md`, holds the task specifications, the CPU load and everything to check on hardware.
 

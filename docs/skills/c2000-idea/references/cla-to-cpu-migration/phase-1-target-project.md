@@ -43,7 +43,7 @@ Create `c2000-cla-to-cpu.md` in the clone's directory:
 | Source project | `<name>` |
 | Source project directory | `<path>` |
 | Source device | `<family>` |
-| Target device | `<family>` |
+| Final device | `<family, or "none">` |
 | Target project | `<name>` |
 | Target project directory | `<path>` |
 | C2000Ware | `<path>`, `<version>` |
@@ -74,11 +74,8 @@ Create `c2000-cla-to-cpu.md` in the clone's directory:
 | 6 — Convert | PENDING | |
 | 7 — Build | PENDING | |
 | 8 — Verify | PENDING | |
-| 9 — Target device | PENDING | |
-| 10 — Report | PENDING | |
+| 9 — Report | PENDING | |
 ```
-
-If the target device is the source device, set Phase 9 to SKIPPED now.
 
 ## Phase 1 complete
 

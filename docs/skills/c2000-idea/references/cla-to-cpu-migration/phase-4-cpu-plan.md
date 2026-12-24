@@ -1,28 +1,29 @@
 # Phase 4 — CPU plan
 
-Decide how the CPU does what Phase 3 describes. Take every fact from the target device's TRM
+Decide how the CPU does what Phase 3 describes. Take every fact from the device's TRM
 (`ti-asm-mcp`), driverlib (`get_driverlib_function`) and the C2000Ware files named below. Phases 5 and 6
 implement this plan and nothing else.
 
-Until Phase 9 the code runs on the source device. Where the two devices differ in speed or instructions,
-plan for the slower one.
+The code runs on the source device. If the log names a final device, the plan must also fit there: where the
+two differ in speed or instructions, plan for the slower one.
 
-## 4.1 The CPU of the target
+## 4.1 The CPU
 
 ```
 ## Phase 4 — CPU
-| Item | Source device | Target device |
+| Item | Source device | Final device |
 |---|---|---|
 | SYSCLK | | |
 | FPU | | |
 | TMU | | |
 ```
 
-- SYSCLK: for the source, what the project sets. For the target, the maximum in
-  `<c2000ware_path>/device_support/<target>/common/include/device.h`.
+- SYSCLK: for the source device, what the project sets. For the final device, the maximum in
+  `<c2000ware_path>/device_support/<final device>/common/include/device.h`.
 - FPU and TMU: search the device TRM for `Floating-Point Unit` and `Trigonometric Math Unit`. The device has
-  the unit if a section describes it as part of the CPU; a mention elsewhere is not enough. The value for `--tmu_support` is in the `.projectspec` files of
-  `<c2000ware_path>/driverlib/<device>/examples`.
+  the unit if a section describes it as part of the CPU; a mention elsewhere is not enough. The value for
+  `--tmu_support` is in the `.projectspec` files of `<c2000ware_path>/driverlib/<device>/examples`.
+- No final device: leave its column empty.
 
 ## 4.2 Where each task runs
 
@@ -124,7 +125,7 @@ gave a peripheral to the CLA (it goes away).
 
 ## 4.7 CPU load
 
-Estimate for each interrupt function, at the target's SYSCLK:
+Estimate for each interrupt function, at the lower SYSCLK of 4.1:
 
 - cycles = 1.3 × the CLA instructions of the longest path + 60 for entering and leaving the function, plus
   the cycles of the end-of-task code. Without `--opt_level` 2 or higher, use 3 × instead of 1.3 ×.

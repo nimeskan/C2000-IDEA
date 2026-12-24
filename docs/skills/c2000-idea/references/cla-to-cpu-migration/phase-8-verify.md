@@ -101,7 +101,7 @@ Put the cycles the disassembly check counted in place of the Phase 4 estimates:
 
 ```
 ## Phase 8 — CPU load (from the disassembly)
-| Interrupt function | Rate | Cycles | Load at <source> | Load at <target> |
+| Interrupt function | Rate | Cycles | Load at <source> | Load at <final device, if any> |
 |---|---|---|---|---|
 | Total | | | | |
 ```
@@ -117,5 +117,4 @@ and review. If one is missing, run it first.
 Show the user the result of each check, the defects with their fixes and the CPU load. Record them in the
 log, set Phase 8 to COMPLETE and return to `cla-to-cpu-migration.md`.
 
-The next phase is Phase 9 (`phase-9-target-device.md`), or Phase 10 (`phase-10-report.md`) if Phase 9 is
-SKIPPED. The migration is not finished until Phase 10 is COMPLETE.
+The next phase is Phase 9 (`phase-9-report.md`). The migration is not finished until it is COMPLETE.

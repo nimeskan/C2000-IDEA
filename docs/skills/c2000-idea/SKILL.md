@@ -85,11 +85,11 @@ Notes:
   The user names the source and target families. Gen 2 devices are not in `get_projects()`
   device detection; the workflow does not need them to be. It uses the TI ASM MCP for both TRMs
   and the `ti-asm-gen2-register-lookup` skill for the Gen 2 TRMs.
-- CLA → CPU migration moves the code a project runs on the CLA to the C28x CPU, on the same device or for
-  another one. It writes a specification of each CLA task from its code, its settings and its compiled
-  instructions, writes the CPU code from it, and checks the result with the disassembly and with test
-  vectors. Run this **before** device-to-device migration when the target device has no CLA: the device
-  migration does not port CLA code.
+- CLA → CPU migration moves the code a project runs on the CLA to the C28x CPU, on the same device. It
+  writes a specification of each CLA task from its code, its settings and its compiled instructions, writes
+  the CPU code from it, and checks the result with the disassembly and with test vectors. Device-to-device
+  migration does not port CLA code: when the target device has no CLA, run this workflow first and migrate
+  its result.
 - SysConfig ePWM → MCPWM peripheral migration ports an EPWM-based `.syscfg` project onto a
   device's MCPWM peripheral, consolidating EPWM instances onto MCPWM instances (pair capacity
   varies per instance and is read from the target device's TRM) across confirmed phases. Field mappings come from the

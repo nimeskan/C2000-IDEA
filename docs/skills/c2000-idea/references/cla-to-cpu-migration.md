@@ -1,9 +1,9 @@
 # CLA-to-CPU Migration Workflow
 
 Move the code a C2000 project runs on the CLA (Control Law Accelerator) to the C28x CPU. The result is a
-project that builds without CLA code, CLA memory or CLA settings, in which the CPU does what each CLA task
-did: on the same trigger, with the same calculation, the same register writes and the same data for the
-rest of the application.
+project for the same device that builds without CLA code, CLA memory or CLA settings, in which the CPU does
+what each CLA task did: on the same trigger, with the same calculation, the same register writes and the same
+data for the rest of the application.
 
 CLA code cannot be moved by copying it. The CLA compiler has a 32-bit `int`, the CLA rounds differently,
 its tasks run beside the CPU and not on it, and its start-up, memory and interrupts are separate. The
@@ -15,29 +15,33 @@ Never recall either from memory.
 
 ## When to use
 
-The user wants CLA code to run on the CPU: the target device has no CLA, the CPU has time to spare, or the
-CLA code must be debugged, certified or maintained as normal C code.
+The user wants CLA code to run on the CPU: the project will move to a device without a CLA, the CPU has time
+to spare, or the CLA code must be debugged, certified or maintained as normal C code.
 
-Run this workflow **before** `device-migration.md` when the target device has no CLA. The device migration
-does not port CLA code.
+This workflow stays on the project's device, where the CLA original can be built and compared. It never
+starts a device migration.
 
 Gen 2 devices (F2803x, F2805x, F2806x) are not supported as a source.
 
 ## Required inputs
 
 1. **Source project** — the CCS project with the CLA code.
-2. **Target device** — the device family the CPU code must run on. If the user does not name one, it is
-   the source device.
+2. **Final device** (optional) — the device family the project will move to afterwards. The project is not
+   moved here: the final device only makes Phases 4 and 8 check that the CPU code fits its clock and its
+   instruction set too.
 
-The CLA code is always converted on the source device first, where the original can be built and compared.
-If the target is another device, the plan is made for the target's clock and instruction set, and Phase 9
-moves the finished project to it.
+## As a step of another workflow
+
+Another workflow, such as a device migration, can run this one as a step. It passes the two inputs above and
+continues with the target project. Run every phase and every checkpoint as usual. When Phase 9 is COMPLETE,
+return the target project, its log and any `BLOCKER` to that workflow. The log's hand-over table (Phase 9)
+has what it must check on the new device.
 
 ## Dependencies
 
 **idea-mcp** (required):
 - `get_projects()` — the project and its device
-- `list_migration_devices()` — the target devices
+- `list_migration_devices()` — the possible final devices
 - `get_driverlib_function(device, names)` — signature and body of driverlib functions
 
 **ccs-project MCP** (required):
@@ -56,8 +60,7 @@ moves the finished project to it.
 (`getCompilers` gives the compiler's `location`).
 
 **References of this skill:** `references/timing-analyzer.md` runs on the source project in Phase 3 and on
-the target project in Phase 8. `references/device-migration.md` runs in Phase 9 when the target is another
-device.
+the target project in Phase 8.
 
 ## Migration log
 
@@ -80,8 +83,8 @@ complete.
 
 1. **You never edit a project source file.** A sub-agent writes every file, even a small one. Use the Agent
    tool. If you have no Agent tool, stop and tell the user.
-2. **Run phases 0 to 10 in order.** Read phase N only after the log shows phase N-1 COMPLETE or SKIPPED. Do
-   not read ahead, and do not stop before Phase 10 is COMPLETE.
+2. **Run phases 0 to 9 in order.** Read phase N only after the log shows phase N-1 COMPLETE. Do not read
+   ahead, and do not stop before Phase 9 is COMPLETE.
 3. **The specification comes before the code.** The CPU code implements Phases 3 and 4 and nothing else. If
    the code shows that the specification is wrong, correct the specification first.
 4. **Phase 8 always runs its four checks**, each by its own sub-agent: disassembly, test vectors, timing
@@ -108,9 +111,7 @@ marked "sub-agent" are read by the sub-agents, never by you.
 7. `cla-to-cpu-migration/phase-7-build.md` — clean build of every configuration.
 8. `cla-to-cpu-migration/phase-8-verify.md` — check the CPU code against the specification (sub-agents,
    rules in `phase-8-disassembly.md` and `phase-8-test-vectors.md`).
-9. `cla-to-cpu-migration/phase-9-target-device.md` — move the project to the target device. Skipped when
-   the target is the source device.
-10. `cla-to-cpu-migration/phase-10-report.md` — final report.
+9. `cla-to-cpu-migration/phase-9-report.md` — final report and hand-over table.
 
 ## Do / Don't
 
