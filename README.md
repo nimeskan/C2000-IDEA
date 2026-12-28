@@ -1,6 +1,7 @@
 
 # Table of Contents
 * [C2000-IDEA](#intro)
+    * [Videos](#videos)
 * [Getting Started](#getting_started)
     * [Prerequisites](#prereqs)
         * [CCS Installation](#ccs_install)
@@ -41,6 +42,22 @@
 C2000 IDE Assist is a Visual Studio Code and Code Composer Studio (CCS) 20 or higher extension that enables various tools and features for C2000 MCUs. It provides an easier way to develop, debug, and migrate C2000 application code with features available in your development environment.
 For more in depth details about supported features and tool usage, see the [C2000 IDE Assist Tool Features Guide](https://www.ti.com/lit/pdf/SPRADL6)
 ![image](resources/common/overview_resized.png)
+<a name="videos"></a>
+
+## Videos
+
+Short, hands-on videos from the [C2000 IDE Assist video series](https://www.ti.com/en-us/design-development/educational-resources/video/series/c2000-ide-assist-video-series) on TI.com:
+
+| Topic | Video | Length |
+|---|---|---|
+| Getting started | [Getting started with C2000 IDE Assist](https://www.ti.com/video/6410047151112) | 2:48 |
+| | [Getting started with AI support](https://www.ti.com/video/6410045966112) | 2:54 |
+| Device migration | [Device migration](https://www.ti.com/video/6410044543112) | 2:55 |
+| | [Device migration with AI](https://www.ti.com/video/6410045842112) | 3:33 |
+| | [F28x to F29x migration](https://www.ti.com/video/6377538572112) | 6:07 |
+| Register code | [Register Vision](https://www.ti.com/video/6410046368112) | 1:58 |
+| | [Register code write/read](https://www.ti.com/video/6410046333112) | 1:55 |
+
 <a name="getting_started"></a>
 
 # Getting Started 
@@ -75,6 +92,8 @@ The AI-assisted workflows need CCS, because they use it to build projects and ed
 <a name="extension_install"></a>
 
 ## Installing C2000-IDEA
+
+> C2000-IDEA comes preinstalled in recent versions of CCS. If you already see its icon in the side bar, you only need to check for updates in the Extensions tab.
 
 1. Launch your chosen IDE
 1. Open your C2000 projects and files from the Explorer tab of the side bar panel
@@ -133,6 +152,8 @@ No additional steps are needed to enable these features.
 
 ### Register Vision
 
+▶ **Video:** [Register Vision](https://www.ti.com/video/6410046368112)
+
 The following steps can be used to detect all device registers in a file for improved understanding of example code and seamless code development.
 Register vision is available for both driverlib and bitfield code register accesses. 
 1. Open a file (standalone or from a project) containing register accesses in your IDE
@@ -151,6 +172,8 @@ The below code assistance features can aid in code development by autogenerating
 <a name="register_code"></a>
 
 ### Register Code Support
+
+▶ **Video:** [Register code write/read](https://www.ti.com/video/6410046333112)
 
 The following steps can be used to generate template code to read or write to a C2000 device register using driverlib register accesses.
 1. Toggle select the check box for **C2000 IDEA - FEATURES** -> **Register Code Support** -> **Register Code Write/Read** to enable register code template generation
@@ -179,6 +202,8 @@ The following steps can be used to generate a template ISR function definition f
 <a name="migration"></a>
 
 ## Migration Features
+
+▶ **Video:** [Device migration](https://www.ti.com/video/6410044543112)
 
 The following steps can be used to help migrate a driverlib project across C2000 devices.
 <a name="migration_settings"></a>
@@ -239,6 +264,8 @@ Note:
 <a name="ai_agent"></a>
 
 # AI Agent Support (MCP Servers)
+
+▶ **Video:** [Getting started with AI support](https://www.ti.com/video/6410045966112)
 
 C2000-IDEA includes built-in **Model Context Protocol (MCP) server** support, which allows AI coding assistants to interact directly with your C2000 projects — reading project settings, running migration analysis, querying device TRM data, and carrying out complete [migration workflows](#ai_workflows) — all from within a natural-language conversation.
 
@@ -359,6 +386,8 @@ Ask in your own words; the assistant picks the workflow. To start it yourself in
 <a name="ai_agent_migration"></a>
 
 ## AI-Assisted Device Migration
+
+▶ **Video:** [Device migration with AI](https://www.ti.com/video/6410045842112)
 
 Once the [setup](#ai_agent_local_setup) is done, your AI assistant can perform a **complete, end-to-end C2000 device migration** — from importing the source project all the way to a clean build on the target device — with minimal manual steps.
 
