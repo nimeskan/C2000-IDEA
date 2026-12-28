@@ -48,15 +48,15 @@ For more in depth details about supported features and tool usage, see the [C200
 
 Short, hands-on videos from the [C2000 IDE Assist video series](https://www.ti.com/en-us/design-development/educational-resources/video/series/c2000-ide-assist-video-series) on TI.com:
 
-| Topic | Video | Length |
-|---|---|---|
-| Getting started | [Getting started with C2000 IDE Assist](https://www.ti.com/video/6410047151112) | 2:48 |
-| | [Getting started with AI support](https://www.ti.com/video/6410045966112) | 2:54 |
-| Device migration | [Device migration](https://www.ti.com/video/6410044543112) | 2:55 |
-| | [Device migration with AI](https://www.ti.com/video/6410045842112) | 3:33 |
-| | [F28x to F29x migration](https://www.ti.com/video/6377538572112) | 6:07 |
-| Register code | [Register Vision](https://www.ti.com/video/6410046368112) | 1:58 |
-| | [Register code write/read](https://www.ti.com/video/6410046333112) | 1:55 |
+| Topic | Video |
+|---|---|
+| Getting started | [Getting started with C2000 IDE Assist](https://www.ti.com/video/6410047151112) |
+| | [Getting started with AI support](https://www.ti.com/video/6410045966112) |
+| Device migration | [Device migration](https://www.ti.com/video/6410044543112) |
+| | [Device migration with AI](https://www.ti.com/video/6410045842112) |
+| | [F28x to F29x migration](https://www.ti.com/video/6377538572112) |
+| Register code | [Register Vision](https://www.ti.com/video/6410046368112) |
+| | [Register code write/read](https://www.ti.com/video/6410046333112) |
 
 <a name="getting_started"></a>
 
